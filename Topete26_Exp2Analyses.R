@@ -13,7 +13,7 @@ setwd("~/Desktop/Topete2026_Exp2")
 #install.packages("pacman") #if never installed before, remove comment and run
 library(pacman)
 
-p_load(tidyverse, psych, Hmisc, rstatix)
+p_load(tidyverse, psych, Hmisc, rstatix, lsr)
 
 #Force the default describe function to come from the psych package
 `describe` <- psych::describe
@@ -131,13 +131,13 @@ cohens_d(exp2$MotionSick ~ exp2$GeneralInterface)
 
 ## ANCOVAs with motion sickness as a covariate between general interface
 #Pointing
-mod1_sick <- lm(Pointing ~ MotionSick + GeneralInterface + (1/ID), data = exp2)
+mod1_sick <- lm(Pointing ~ MotionSick + GeneralInterface, data = exp2)
 
 mod1_sick_anc <- aov(mod1_sick)
 summary(mod1_sick_anc)
 
 #Excess Distance
-mod2_sick <- lm(Efficiency ~ MotionSick + GeneralInterface + (1/ID), data = exp2)
+mod2_sick <- lm(Efficiency ~ MotionSick + GeneralInterface, data = exp2)
 
 mod2_sick_anc <- aov(mod2_sick)
 summary(mod2_sick_anc)
