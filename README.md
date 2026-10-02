@@ -4,3 +4,5 @@ Data and analysis code repository for the manuscript "Interface, but not Environ
 Contents of this repository:
 - Topete26_Exp1Data.csv (participant data from Experiment 1)
 - Topete26_Exp1Analyses.R (the script to reproduce analyses from Experiment 1)
+- Topete26_Exp2Data.csv (participant data from Experiment 2)
+- Topete26_Exp2Analyses.R (the script to reproduce analyses from Experiment 2)
