@@ -13,17 +13,7 @@ Both Study Variables:
 - **Hispanic:** Yes (1) or No (0)
 - **Race:** American Indian/Native American or Alaska Native (1), Asian (2), Black or African American (3), Native Hawaiian or Other Pacific Islander (4), White or Caucasian (5), Something not listed (6), Prefer not to say (7)
 - **Race_6_TEXT:** Open-ended response for Race - Something not listed
-- **GPSReliance:** Average GPS dependency score
-- **GPSTurn:** Average frequency of GPS use for turn-by-turn directions
-- **GPSRoute:** Average frequency of GPS use for route planning
-- **GPSTime:** Average frequency of GPS use for time and traffic estimates
-- **GPSService:** Average frequency of GPS use for finding a specific service along a route
 - **Gender:** Self-reported gender, Male (1), Female (2), Non-binary (3), Something not listed (4), Prefer not to say (5)
-- **VideoGames:** Summed video game experience score
-- **SBSOD:** Average self-reported sense of direction score
-- **SpatialAnxiety:** Average self-reported spatial anxiety score
-- **Exploration:** Average self-reported exploration tendency score
-- **NavGrowth:** Average self-reported navigational growth mindset score
 
 Study 1 Specific Variables:
 - **TaskOrder:** First administered interface - Desktop first or iVR first
