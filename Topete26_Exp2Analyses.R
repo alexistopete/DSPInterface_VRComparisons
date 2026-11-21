@@ -7,7 +7,7 @@
 #### Code Set-up ####
 
 # Set working directory
-setwd("~/Desktop/Topete2026_Exp2")
+setwd("~/Desktop/DSPInterface_VRComparisons-main")
 
 # Load in packages
 #install.packages("pacman") #if never installed before, remove comment and run
@@ -24,11 +24,6 @@ exp2 <- read.csv("Topete26_Exp2Data.csv")
 
 
 #### General Descriptives of the Measures in Exp 2 ####
-
-#Self-reports
-exp2 %>% select(SBSOD, SpatialAnxiety,Exploration, NavGrowth, VideoGames, 
-                GPSReliance, GPSTurn, GPSRoute, GPSTime, GPSService) %>% 
-  describe()
 
 #Pointing by group
 describeBy(exp2$Pointing, exp2$Modality)
@@ -53,31 +48,19 @@ exp2 %>% count(Gender)
 ## Immersive
 exp2_immersive <- exp2 %>% filter(Modality == "Immersive")
 
-exp2_immersive_corrs <- exp2_immersive %>% 
-  select(Efficiency, Pointing, SBSOD, SpatialAnxiety, Exploration, NavGrowth, 
-         VideoGames, GPSReliance, GPSTurn, GPSRoute, GPSTime, GPSService)
-
-rcorr(as.matrix(exp2_immersive_corrs), type = "pearson")
+cor.test(exp2_immersive$Efficiency, exp2_immersive$Pointing)
 
 
 ## Small Desktop
 exp2_SDR <- exp2 %>% filter(Modality == "Small Desktop")
 
-exp2_SDR_corrs <- exp2_SDR %>% 
-  select(Efficiency, Pointing, SBSOD, SpatialAnxiety, Exploration, NavGrowth, 
-         VideoGames, GPSReliance, GPSTurn, GPSRoute, GPSTime, GPSService)
-
-rcorr(as.matrix(exp2_SDR_corrs), type = "pearson")
+cor.test(exp2_SDR$Efficiency, exp2_SDR$Pointing)
 
 
 ## Large Desktop
 exp2_LDR <- exp2 %>% filter(Modality == "Large Desktop")
 
-exp2_LDR_corrs <- exp2_LDR %>% 
-  select(Efficiency, Pointing, SBSOD, SpatialAnxiety, Exploration, NavGrowth, 
-         VideoGames, GPSReliance, GPSTurn, GPSRoute, GPSTime, GPSService)
-
-rcorr(as.matrix(exp2_LDR_corrs), type = "pearson")
+cor.test(exp2_LDR$Efficiency, exp2_LDR$Pointing)
 
 
 
@@ -126,7 +109,7 @@ describeBy(exp2$MotionSick, exp2$GeneralInterface)
 t.test(exp2$MotionSick ~ exp2$GeneralInterface,
        alternative = "greater")
 #Effect size
-cohens_d(exp2$MotionSick ~ exp2$GeneralInterface)
+cohens_d(exp2, MotionSick ~ GeneralInterface)
 
 
 ## ANCOVAs with motion sickness as a covariate between general interface
