@@ -7,7 +7,7 @@
 #### Code Set-up ####
 
 # Set working directory
-setwd("~/Desktop/Topete2026_Exp1")
+setwd("~/Desktop/DSPInterface_VRComparisons-main")
 
 # Load in packages
 #install.packages("pacman") #if never installed before, remove comment and run
@@ -25,9 +25,7 @@ exp1 <- read.csv("Topete26_Exp1Data.csv")
 
 #### General Descriptives of the Measures in Exp 1 ####
 
-exp1 %>% select(Efficiency_iVR, Efficiency_lDR, Pointing_iVR, Pointing_lDR,
-                SBSOD, SpatialAnxiety,Exploration, NavGrowth, VideoGames, 
-                GPSReliance, GPSTurn, GPSRoute, GPSTime, GPSService) %>% 
+exp1 %>% select(Efficiency_iVR, Efficiency_lDR, Pointing_iVR, Pointing_lDR) %>% 
   describe()
 
 
@@ -47,9 +45,7 @@ exp1 %>% count(Gender)
 
 #### Correlations ####
 
-exp1_corrs <- exp1 %>% select(Efficiency_iVR, Efficiency_lDR, Pointing_iVR, Pointing_lDR,
-                              SBSOD, SpatialAnxiety, Exploration, NavGrowth, GPSReliance,
-                              GPSTurn, GPSRoute, GPSTime, GPSService, VideoGames)
+exp1_corrs <- exp1 %>% select(Efficiency_iVR, Efficiency_lDR, Pointing_iVR, Pointing_lDR)
 
 rcorr(as.matrix(exp1_corrs), type = "pearson")
 
